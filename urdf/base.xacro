@@ -67,8 +67,8 @@
     <!-- 关节 -->
     <joint name="base_footprint_joint" type="fixed">
         <origin xyz="0 0 ${wheel_vertical_offset - wheel_radius}" rpy="0 0 0" />
-        <parent link="base_link" />
-        <child link="base_footprint" />
+        <parent link="base_footprint" />
+        <child link="base_link" />
     </joint>
 
     <link name="inertial_link">
@@ -84,21 +84,36 @@
         <parent link="base_link" />
         <child link="inertial_link" />
     </joint>
+    <xacro:scout_wheel_type1 wheel_prefix="front_right" reflect="-1">
+        <origin xyz="${wheelbase/2} ${-track/2} ${wheel_vertical_offset}" rpy="3.14 0 0" />
+    </xacro:scout_wheel_type1>
 
+    <xacro:scout_wheel_type2 wheel_prefix="rear_right" reflect="-1">
+        <origin xyz="${-wheelbase/2} ${-track/2} ${wheel_vertical_offset}" rpy="3.14 0 0" />
+    </xacro:scout_wheel_type2>
+
+    <xacro:scout_wheel_type2 wheel_prefix="front_left" reflect="1">
+        <origin xyz="${wheelbase/2} ${track/2} ${wheel_vertical_offset}" rpy="0 0 0" />
+    </xacro:scout_wheel_type2>
+
+    <xacro:scout_wheel_type1 wheel_prefix="rear_left" reflect="1">
+        <origin xyz="${-wheelbase/2} ${track/2} ${wheel_vertical_offset}" rpy="0 0 0" />
+    </xacro:scout_wheel_type1>
     <!-- 宏  Scout wheel macros -->
     <!-- wheel labeled from 0 to 3, conter-clockwise, starting from front right wheel -->
     <!-- motor 1 and 2 (left side) are mechanically installed in a reversed direction -->
-    <xacro:scout_wheel_type1 wheel_prefix="front_right">
-        <origin xyz="${wheelbase/2} ${-track/2} ${wheel_vertical_offset}" rpy="3.14 0 0" />
-    </xacro:scout_wheel_type1>
-    <xacro:scout_wheel_type2 wheel_prefix="front_left">
-        <origin xyz="${wheelbase/2} ${track/2} ${wheel_vertical_offset}" rpy="0 0 0" />
-    </xacro:scout_wheel_type2>
-    <xacro:scout_wheel_type1 wheel_prefix="rear_left">
-        <origin xyz="${-wheelbase/2} ${track/2} ${wheel_vertical_offset}" rpy="0 0 0" />
-    </xacro:scout_wheel_type1>
-    <xacro:scout_wheel_type2 wheel_prefix="rear_right">
-        <origin xyz="${-wheelbase/2} ${-track/2} ${wheel_vertical_offset}" rpy="3.14 0 0" />
-    </xacro:scout_wheel_type2>
+    <!-- <xacro:scout_wheel_type1 wheel_prefix="front_right"> -->
+        <!-- <origin xyz="${wheelbase/2} ${-track/2} ${wheel_vertical_offset}" rpy="3.14 0 0" /> -->
+    <!-- </xacro:scout_wheel_type1> -->
+    <!-- <xacro:scout_wheel_type2 wheel_prefix="front_left"> -->
+        <!-- <origin xyz="${wheelbase/2} ${track/2} ${wheel_vertical_offset}" rpy="0 0 0" /> -->
+    <!-- </xacro:scout_wheel_type2> -->
+    <!-- <xacro:scout_wheel_type1 wheel_prefix="rear_left"> -->
+        <!-- <origin xyz="${-wheelbase/2} ${track/2} ${wheel_vertical_offset}" rpy="0 0 0" /> -->
+    <!-- </xacro:scout_wheel_type1> -->
+    <!-- <xacro:scout_wheel_type2 wheel_prefix="rear_right"> -->
+        <!-- <origin xyz="${-wheelbase/2} ${-track/2} ${wheel_vertical_offset}" rpy="3.14 0 0" /> -->
+    <!-- </xacro:scout_wheel_type2> -->
+    
 
 </robot>
