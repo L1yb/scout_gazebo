@@ -1,0 +1,25 @@
+<launch>
+    <arg name = "model_xacro" default = "$(find scout_gazebo)/urdf/base.xacro" />
+    
+    <!-- 将 Urdf 文件的内容加载到参数服务器 -->
+    <param name="robot_description" command="$(find xacro)/xacro $(arg model_xacro)" />
+
+    <!-- 启动 gazebo -->
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="world_name" value="$(find scout_gazebo)/worlds/home2.world" />
+    </include>
+
+    <!-- 在 gazebo 中显示机器人模型 -->
+   <node pkg="gazebo_ros" type="spawn_model" name="model" args="-urdf -model scout -param robot_description"  />  
+
+   <!-- 将球体加载到环境gazebo的环境当中 -->
+   <!-- Spawn the objects into Gazebo -->
+   <!-- 启动了四个球体节点 -->
+   <!-- 从 scout_gazebo 包中加载一个叫 orange_ball 的 URDF 模型，并将它放在 x=2.0, y=0.0, z=0.0 的位置上。 -->
+    <!-- <node name="orange_ball" pkg="gazebo_ros" type="spawn_model" args="-file $(find scout_gazebo)/models/balls/orange_ball.model -x 2.0 -y -0 -z 0  -urdf -model orange_ball" /> -->
+    <!-- <node name="red_ball" pkg="gazebo_ros" type="spawn_model" args="-file $(find scout_gazebo)/models/balls/red_ball.model -x 2.0 -y 0.5 -z 0  -urdf -model red_ball" /> -->
+    <!-- <node name="green_ball" pkg="gazebo_ros" type="spawn_model" args="-file $(find scout_gazebo)/models/balls/green_ball.model -x 2.0 -y -0.5 -z 0 -urdf -model green_ball" /> -->
+    <!-- <node name="blue_ball" pkg="gazebo_ros" type="spawn_model" args="-file $(find scout_gazebo)/models/balls/blue_ball.model -x 3.0 -y -0 -z 0  -urdf -model blue_ball" /> -->
+
+    
+</launch>
