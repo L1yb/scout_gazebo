@@ -32,11 +32,10 @@
     		<wheelSeparation>${track}</wheelSeparation>
     		<wheelDiameter>${wheel_radius * 2}</wheelDiameter>
     		<robotBaseFrame>base_link</robotBaseFrame>
-    		<torque>20</torque>
+    		<torque>100</torque>
     		<topicName>cmd_vel</topicName>
     		<broadcastTF>false</broadcastTF>
   		</plugin>
 	</gazebo>
-	
 
 </robot>

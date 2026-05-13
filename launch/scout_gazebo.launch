@@ -6,7 +6,7 @@
 
     <!-- 启动 gazebo -->
     <include file="$(find gazebo_ros)/launch/empty_world.launch">
-        <arg name="world_name" value="$(find scout_gazebo)/worlds/lab.world" />
+        <arg name="world_name" value="$(find scout_gazebo)/worlds/lab_lyb.world" />
     </include>
 
     <!-- 在 gazebo 中显示机器人模型 -->
