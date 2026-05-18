@@ -6,11 +6,16 @@
 
     <!-- 启动 gazebo -->
     <include file="$(find gazebo_ros)/launch/empty_world.launch">
-        <arg name="world_name" value="$(find scout_gazebo)/worlds/lab.world" />
+        <arg name="world_name" value="$(find scout_gazebo)/worlds/lab_lyb.world" />
     </include>
 
     <!-- 在 gazebo 中显示机器人模型 -->
-   <node pkg="gazebo_ros" type="spawn_model" name="model" args="-urdf -model scout -param robot_description"  />  
+   <!-- <node pkg="gazebo_ros" type="spawn_model" name="model" args="-urdf -model scout -param robot_description"  />   -->
+   <node pkg="gazebo_ros" type="spawn_model" name="model" 
+      args="-urdf -model scout -param robot_description -x 5 -y -5 -z 0 -Y 3.14159" />
+    <!-- 一号点位5, -5, 0, 3.14159 -->
+    <!-- 三号点位0.55,-2,0,1.5708 -->
+    <!-- 四号-2,-0.42,0,3.14159 -->
 
    <!-- 将球体加载到环境gazebo的环境当中 -->
    <!-- Spawn the objects into Gazebo -->
